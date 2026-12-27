@@ -2,15 +2,16 @@
 
 ### An Experience-Augmented Agentic Intelligence System for Autonomous Database Analytics & Business Intelligence
 
-<p align="center">
-  <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" />
-  <img src="https://img.shields.io/badge/LangChain-1C3C3C?style=for-the-badge&logo=chainlink&logoColor=white" />
-  <img src="https://img.shields.io/badge/LangGraph-Graph%20Orchestration-blueviolet?style=for-the-badge" />
-  <img src="https://img.shields.io/badge/MCP-Tool%20Integration-black?style=for-the-badge" />
-  <img src="https://img.shields.io/badge/Google%20Gemini-8E75B2?style=for-the-badge&logo=googlegemini&logoColor=white" />
-  <img src="https://img.shields.io/badge/Ollama-Local%20Inference-black?style=for-the-badge" />
-  <img src="https://img.shields.io/badge/Metabase-BI%20Integration-509EE3?style=for-the-badge" />
-</p>
+\<p align="center">
+&#x20; \<img src="[https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white](https://img.shields.io/badge/Python-3776AB?style=for-the-badge\&logo=python\&logoColor=white)" />
+&#x20; \<img src="[https://img.shields.io/badge/LangChain-1C3C3C?style=for-the-badge](https://img.shields.io/badge/LangChain-1C3C3C?style=for-the-badge)" />
+&#x20; \<img src="[https://img.shields.io/badge/LangGraph-Graph%20Orchestration-7C3AED?style=for-the-badge](https://img.shields.io/badge/LangGraph-Graph%20Orchestration-7C3AED?style=for-the-badge)" />
+&#x20; \<img src="[https://img.shields.io/badge/MCP-Tool%20Integration-black?style=for-the-badge](https://img.shields.io/badge/MCP-Tool%20Integration-black?style=for-the-badge)" />
+&#x20; \<img src="[https://img.shields.io/badge/Gemini-LLM-8E75B2?style=for-the-badge](https://img.shields.io/badge/Gemini-LLM-8E75B2?style=for-the-badge)" />
+&#x20; \<img src="[https://img.shields.io/badge/Ollama-Local%20Inference-black?style=for-the-badge](https://img.shields.io/badge/Ollama-Local%20Inference-black?style=for-the-badge)" />
+&#x20; \<img src="[https://img.shields.io/badge/Metabase-Business%20Intelligence-509EE3?style=for-the-badge](https://img.shields.io/badge/Metabase-Business%20Intelligence-509EE3?style=for-the-badge)" />
+&#x20; \<img src="[https://img.shields.io/badge/Langfuse-Observability-orange?style=for-the-badge](https://img.shields.io/badge/Langfuse-Observability-orange?style=for-the-badge)" />
+\</p>
 
 ---
 
@@ -18,9 +19,9 @@
 
 The **Metacognitive Data Analyst Agent** is an LLM-driven analytical system engineered to translate natural-language business requirements into executable SQL operations, derive data-driven insights, and orchestrate interactive Business Intelligence dashboards.
 
-The architecture combines **LangGraph's stateful workflow orchestration** with **LangChain's tool-augmented agent execution**, introducing an experience-persistence mechanism that captures SQL execution failures, synthesizes corrective heuristics, and reinjects accumulated experiences into subsequent analytical sessions.
+The architecture combines **LangGraph's stateful workflow orchestration** with **LangChain's tool-augmented agent execution**, introducing a persistent experience-management mechanism that captures SQL execution failures, synthesizes corrective heuristics, and reinjects accumulated experiences into subsequent analytical sessions.
 
-Unlike conventional text-to-SQL implementations that treat every analytical request as an isolated execution, this system incorporates a persistent experience layer designed to reduce the recurrence of previously encountered query-generation errors.
+Unlike conventional text-to-SQL implementations that treat every analytical request as an isolated execution, this system incorporates an experience-persistence layer designed to reduce the recurrence of previously encountered query-generation errors.
 
 ### Core Engineering Capabilities
 
@@ -28,7 +29,7 @@ Unlike conventional text-to-SQL implementations that treat every analytical requ
 - 🔄 **Contextual Experience Reinjection:** Historical corrective knowledge is dynamically incorporated into subsequent agent instructions.
 - 🕸️ **Stateful Workflow Orchestration:** Conditional routing and sequential execution through LangGraph's StateGraph.
 - 🛠️ **Dynamic Tool Orchestration:** Schema inspection, SQL execution, and external MCP tool invocation.
-- 🗃️ **Schema-Grounded SQL Synthesis:** Database introspection prior to analytical query generation.
+- 🗃️ **Schema-Grounded SQL Synthesis:** Database introspection before analytical query generation.
 - 📊 **Autonomous BI Provisioning:** Metabase chart and dashboard creation through MCP-integrated tools.
 - 🔍 **Execution Observability:** Langfuse callback integration for tracing agent execution.
 
@@ -36,183 +37,192 @@ Unlike conventional text-to-SQL implementations that treat every analytical requ
 
 ## 🏗️ System Architecture
 
-The application is structured around two architectural layers:
-
-1. **Orchestration Layer:** Responsible for intent classification, state transitions, experience management, and execution lifecycle coordination.
-2. **Agent Execution Layer:** Responsible for reasoning over database schemas, selecting tools, generating SQL, interpreting results, and invoking visualization integrations.
+The application follows a modular, graph-orchestrated architecture, separating intent classification, analytical execution, model inference, and external integrations.
 
 ### 1. High-Level Architecture
 
 ```mermaid
 flowchart TB
-    U(["👤 User Interface / CLI"])
 
-    subgraph ORCH["LANGGRAPH — ORCHESTRATION LAYER"]
-        R["Intent Router<br/>Gemini + Pydantic"]
-        D{"Intent Classification"}
-        C["Chit-Chat Node"]
-        L["Experience Loader"]
-        I["Metacognitive Prompt Injection"]
-        A["LangChain Answer Builder Agent"]
-        X["Experience Extraction"]
-        S["Persistent Experience Writer"]
+    USER(["👤 USER QUERY"])
 
-        R --> D
-        D -->|Chit_Chat| C
-        D -->|Database_Analysis| L
-        L --> I
-        I --> A
-        A --> X
-        X --> S
+    subgraph ORCHESTRATION["LANGGRAPH · ORCHESTRATION LAYER"]
+        direction TB
+
+        ROUTER["Intent Router<br/>Gemini + Pydantic"]
+        DECISION{"Intent Classification"}
+
+        CHAT["Chit-Chat Node"]
+        LOAD["Experience Loader"]
+        INJECT["Metacognitive Prompt Injection"]
+        AGENT["LangChain Answer Builder Agent"]
+        EXTRACT["Experience Extraction"]
+        SAVE["Experience Persistence"]
+
+        ROUTER --> DECISION
+        DECISION -->|Chit_Chat| CHAT
+        DECISION -->|Database_Analysis| LOAD
+        LOAD --> INJECT
+        INJECT --> AGENT
+        AGENT --> EXTRACT
+        EXTRACT --> SAVE
     end
 
-    subgraph AGENT["LANGCHAIN — AGENT EXECUTION"]
-        T1["Database Schema Inspection"]
-        T2["Read-Only SQL Execution"]
-        T3["Metabase MCP Toolset"]
-
-        A --> T1
-        A --> T2
-        A --> T3
+    subgraph EXECUTION["AGENT EXECUTION · TOOL LAYER"]
+        direction LR
+        SCHEMA["Database Schema Inspection"]
+        SQL["SQL Query Execution"]
+        MCP["Metabase MCP Toolset"]
     end
 
-    subgraph MODELS["MODEL EXECUTION"]
-        M1["Gemini<br/>Intent Classification & Analytics"]
-        M2["Qwen 2.5 Coder 3B<br/>Experience Synthesis"]
+    subgraph INFERENCE["MODEL INFERENCE"]
+        direction LR
+        GEMINI["Google Gemini"]
+        QWEN["Qwen 2.5 Coder 3B"]
     end
 
-    subgraph DATA["EXTERNAL SYSTEMS"]
-        DB[("SQL Database")]
-        MB["Metabase BI Platform"]
-        EXP[("Experience.txt")]
-        LF["Langfuse Observability"]
+    subgraph INFRASTRUCTURE["DATA & OBSERVABILITY"]
+        direction LR
+        DATABASE[("SQL Database")]
+        EXPERIENCE[("Experience.txt")]
+        METABASE["Metabase BI Platform"]
+        LANGFUSE["Langfuse Tracing"]
     end
 
-    U --> R
-    C --> U
-    S --> U
+    USER --> ROUTER
 
-    M1 -.-> R
-    M1 -.-> C
-    M1 -.-> A
-    M2 -.-> X
+    AGENT -.-> SCHEMA
+    AGENT -.-> SQL
+    AGENT -.-> MCP
 
-    T1 --> DB
-    T2 --> DB
-    T3 --> MB
+    SCHEMA --> DATABASE
+    SQL --> DATABASE
+    MCP --> METABASE
 
-    L <--> EXP
-    S --> EXP
+    ROUTER -.-> GEMINI
+    CHAT -.-> GEMINI
+    AGENT -.-> GEMINI
+    EXTRACT -.-> QWEN
 
-    A -.-> LF
-    X -.-> LF
+    LOAD <--> EXPERIENCE
+    SAVE --> EXPERIENCE
 
-    style ORCH fill:#142438,stroke:#4385C5,color:#FFFFFF
-    style AGENT fill:#18352D,stroke:#31A879,color:#FFFFFF
-    style MODELS fill:#342A4D,stroke:#9875D5,color:#FFFFFF
-    style DATA fill:#3A3020,stroke:#C89B43,color:#FFFFFF
+    AGENT -.-> LANGFUSE
+    EXTRACT -.-> LANGFUSE
+
+    CHAT --> RESPONSE(["💬 CONVERSATIONAL RESPONSE"])
+    SAVE --> RESPONSE
+
+    classDef entry fill:#E0F2FE,stroke:#0284C7,color:#0C4A6E,stroke-width:2px
+    classDef orchestration fill:#EDE9FE,stroke:#7C3AED,color:#4C1D95,stroke-width:1.5px
+    classDef agent fill:#DBEAFE,stroke:#2563EB,color:#1E3A8A,stroke-width:2px
+    classDef execution fill:#D1FAE5,stroke:#059669,color:#064E3B,stroke-width:1.5px
+    classDef inference fill:#FEF3C7,stroke:#D97706,color:#78350F,stroke-width:1.5px
+    classDef infrastructure fill:#F1F5F9,stroke:#64748B,color:#334155,stroke-width:1.5px
+    classDef decision fill:#FCE7F3,stroke:#DB2777,color:#831843,stroke-width:2px
+
+    class USER,RESPONSE entry
+    class ROUTER,CHAT,LOAD,INJECT,EXTRACT,SAVE orchestration
+    class AGENT agent
+    class DECISION decision
+    class SCHEMA,SQL,MCP execution
+    class GEMINI,QWEN inference
+    class DATABASE,EXPERIENCE,METABASE,LANGFUSE infrastructure
+
+    style ORCHESTRATION fill:#F8FAFC,stroke:#64748B,stroke-width:2px
+    style EXECUTION fill:#F0FDF4,stroke:#059669,stroke-width:1.5px
+    style INFERENCE fill:#FFFBEB,stroke:#D97706,stroke-width:1.5px
+    style INFRASTRUCTURE fill:#F8FAFC,stroke:#94A3B8,stroke-width:1.5px
 ```
 
 ### 2. Stateful Execution Lifecycle
 
-The following diagram illustrates the actual LangGraph execution topology.
+The LangGraph workflow implements conditional execution paths based on the classified user intention.
 
 ```mermaid
 flowchart TD
-    START(["START"]) --> ROUTER["query_router"]
 
-    ROUTER --> DECISION{"state.intention"}
+    START(["START"])
+    ROUTER["query_router"]
+    DECISION{"Intent Classification"}
 
-    DECISION -->|"Chit_Chat"| CHAT["chit_chat"]
-    DECISION -->|"Database_Analysis"| LOAD["load_experience"]
+    CHAT["chit_chat"]
 
-    LOAD --> INJECT["inject_prompt"]
-    INJECT --> AGENT["answer_builder_agent"]
+    LOAD["load_experience"]
+    INJECT["inject_prompt"]
+    AGENT["answer_builder_agent"]
+    EXTRACT["extract_experience"]
+    SAVE["add_experience"]
 
-    AGENT --> EXTRACT["extract_experience"]
-    EXTRACT --> SAVE["add_experience"]
+    END1(["END"])
+    END2(["END"])
 
-    CHAT --> END1(["END"])
-    SAVE --> END2(["END"])
+    START --> ROUTER
+    ROUTER --> DECISION
 
-    style START fill:#16865B,color:#FFFFFF
-    style END1 fill:#16865B,color:#FFFFFF
-    style END2 fill:#16865B,color:#FFFFFF
-    style AGENT fill:#254C82,color:#FFFFFF
-    style EXTRACT fill:#7453A5,color:#FFFFFF
-    style SAVE fill:#7453A5,color:#FFFFFF
+    DECISION -->|Chit_Chat| CHAT
+    DECISION -->|Database_Analysis| LOAD
+
+    LOAD --> INJECT
+    INJECT --> AGENT
+    AGENT --> EXTRACT
+    EXTRACT --> SAVE
+
+    CHAT --> END1
+    SAVE --> END2
+
+    classDef startEnd fill:#DBEAFE,stroke:#2563EB,color:#1E3A8A,stroke-width:2px
+    classDef process fill:#F1F5F9,stroke:#64748B,color:#334155,stroke-width:1.5px
+    classDef decision fill:#FCE7F3,stroke:#DB2777,color:#831843,stroke-width:2px
+    classDef agent fill:#EDE9FE,stroke:#7C3AED,color:#4C1D95,stroke-width:2px
+
+    class START,END1,END2 startEnd
+    class ROUTER,CHAT,LOAD,INJECT,EXTRACT,SAVE process
+    class DECISION decision
+    class AGENT agent
 ```
 
-**State Management:**
+### Architecture Responsibilities
 
-The application maintains a shared `AgentState` TypedDict containing:
+| Architectural Layer     | Responsibility                                                                |
+| ----------------------- | ----------------------------------------------------------------------------- |
+| LangGraph Orchestration | Conditional routing, state transitions, experience lifecycle                  |
+| LangChain Agent         | Autonomous tool selection and analytical execution                            |
+| Model Inference         | Intent classification, analytical reasoning, experience synthesis             |
+| Tool Execution          | Schema introspection, SQL execution, MCP integration                          |
+| Infrastructure          | Database connectivity, experience persistence, BI provisioning, observability |
 
-| State Attribute | Responsibility |
-|---|---|
-| `messages` | Accumulated agent interaction messages |
-| `experiences` | Previously persisted corrective experiences |
-| `new_experience` | Newly synthesized metacognitive lesson |
-| `user_query` | Original natural-language request |
-| `intention` | Router classification result |
+### State Management
+
+The graph maintains a shared `AgentState` TypedDict containing:
+
+| Attribute        | Responsibility                              |
+| ---------------- | ------------------------------------------- |
+| `messages`       | Conversation and agent execution messages   |
+| `experiences`    | Previously persisted corrective experiences |
+| `new_experience` | Newly synthesized experience                |
+| `user_query`     | Original natural-language request           |
+| `intention`      | Classified interaction category             |
 
 The `add_messages` reducer manages message-state updates during graph execution.
 
 ---
 
-## 🧠 Metacognitive Experience Architecture
+## 🧠 Metacognitive Experience Management
 
 The central architectural differentiator is the experience-acquisition and reinjection mechanism.
 
 Rather than relying exclusively on static system instructions, the application maintains a persistent collection of corrective heuristics derived from previous SQL execution failures.
 
-### Experience Acquisition Pipeline
+### Experience Management Lifecycle
 
-```mermaid
-flowchart TD
-    A["Analytical Request"] --> B["Agent Generates SQL"]
-    B --> C["perform_action"]
-    C --> D{"SQL Execution Result"}
+1. **Failure Detection:** The `extract_experience()` function inspects accumulated messages and identifies SQL execution errors through the `SQL_ERROR` marker.
+2. **Heuristic Synthesis:** The local Qwen 2.5 Coder model analyzes recent conversation context and generates a concise corrective instruction.
+3. **Experience Persistence:** The `add_experience()` function performs duplicate checking and serializes the accumulated experiences into `Experience.txt` using JSON.
+4. **Contextual Reinjection:** During subsequent database-analysis requests, `load_experience()` retrieves historical experiences.
+5. **Prompt Augmentation:** The `inject_prompt()` function incorporates the retrieved experiences into the metacognitive system prompt before agent execution.
 
-    D -->|Successful| E["Analytical Result"]
-    D -->|SQL_ERROR| F["Failure Context Extraction"]
-
-    F --> G["Qwen 2.5 Coder 3B"]
-    G --> H["Corrective Heuristic Synthesis"]
-    H --> I["Duplicate Experience Check"]
-
-    I --> J["Experience.txt"]
-    J --> K["Persistent JSON Experience Store"]
-
-    K -.->|Subsequent Execution| L["Experience Loading"]
-    L --> M["System Prompt Augmentation"]
-    M --> N["Experience-Aware Agent Execution"]
-
-    style G fill:#62439B,color:#FFFFFF
-    style H fill:#62439B,color:#FFFFFF
-    style K fill:#176C54,color:#FFFFFF
-```
-
-### Internal Mechanism
-
-**1. Failure Detection**
-
-The `extract_experience()` function inspects accumulated messages and identifies SQL execution errors through the `SQL_ERROR` marker.
-
-**2. Heuristic Synthesis**
-
-The local Qwen 2.5 Coder model receives the recent conversation context and synthesizes a concise corrective instruction.
-
-**3. Experience Persistence**
-
-The `add_experience()` function performs duplicate checking and serializes the accumulated experience collection into `Experience.txt`.
-
-**4. Contextual Reinjection**
-
-During the next database-analysis request, `load_experience()` retrieves the persisted experiences.
-
-The `inject_prompt()` function incorporates these experiences into the metacognitive system prompt before invoking the analytical agent.
-
-> **Architectural distinction:** This mechanism implements persistent, experience-augmented prompting rather than gradient-based model training or autonomous weight optimization.
+> **Technical distinction:** This mechanism implements persistent, experience-augmented prompting rather than gradient-based model training or autonomous weight optimization.
 
 ---
 
@@ -220,10 +230,10 @@ The `inject_prompt()` function incorporates these experiences into the metacogni
 
 The analytical agent is provisioned with three categories of tools.
 
-| Tool | Implementation | Operational Responsibility |
-|---|---|---|
-| `inspect_database` | LangChain `@tool` | Database schema introspection |
-| `perform_action` | LangChain `@tool` | SQL query execution |
+| Tool               | Implementation         | Operational Responsibility       |
+| ------------------ | ---------------------- | -------------------------------- |
+| `inspect_database` | LangChain `@tool`      | Database schema introspection    |
+| `perform_action`   | LangChain `@tool`      | SQL query execution              |
 | Metabase MCP tools | `MultiServerMCPClient` | Dashboard and chart provisioning |
 
 ### Database Interaction
@@ -236,7 +246,7 @@ The agent follows a schema-grounded analytical procedure:
 4. Execute the statement through `perform_action`.
 5. Interpret the returned records and formulate analytical insights.
 
-The SQL execution tool includes an initial query-level restriction against common data-modification statements.
+The SQL execution tool implements an initial query-level restriction against common data-modification statements.
 
 ### MCP-Based Metabase Integration
 
@@ -244,6 +254,8 @@ The application dynamically discovers Metabase capabilities through the Model Co
 
 ```mermaid
 sequenceDiagram
+    autonumber
+
     participant A as LangChain Agent
     participant M as MCP Client
     participant S as Metabase MCP Server
@@ -272,7 +284,7 @@ sequenceDiagram
     S-->>A: Dashboard URL
 ```
 
-The intended dashboard provisioning sequence is:
+The intended dashboard-provisioning sequence is:
 
 1. Discover the relevant Metabase database identifier.
 2. Generate multiple analytical chart cards.
@@ -284,19 +296,19 @@ The intended dashboard provisioning sequence is:
 
 ## ⚙️ Technology Stack
 
-| Layer | Technology | Implementation Role |
-|---|---|---|
-| Application Runtime | Python | Core execution environment |
-| Agent Framework | LangChain | Tool-augmented agent construction |
-| Orchestration Framework | LangGraph | Stateful graph execution |
-| Primary LLM | Google Gemini | Intent routing and analytical reasoning |
-| Local LLM | Qwen 2.5 Coder 3B | Corrective experience synthesis |
-| Inference Runtime | Ollama | Local model execution |
-| Structured Validation | Pydantic | Intent output validation |
-| Database Abstraction | SQLDatabase | Schema introspection and SQL execution |
-| Tool Protocol | MCP | External capability integration |
-| Visualization | Metabase | Business Intelligence dashboards |
-| Observability | Langfuse | Execution tracing |
+| Layer                   | Technology        | Implementation Role                     |
+| ----------------------- | ----------------- | --------------------------------------- |
+| Application Runtime     | Python            | Core execution environment              |
+| Agent Framework         | LangChain         | Tool-augmented agent construction       |
+| Orchestration Framework | LangGraph         | Stateful graph execution                |
+| Primary LLM             | Google Gemini     | Intent routing and analytical reasoning |
+| Local LLM               | Qwen 2.5 Coder 3B | Corrective experience synthesis         |
+| Inference Runtime       | Ollama            | Local model execution                   |
+| Structured Validation   | Pydantic          | Intent output validation                |
+| Database Abstraction    | SQLDatabase       | Schema introspection and SQL execution  |
+| Tool Protocol           | MCP               | External capability integration         |
+| Visualization           | Metabase          | Business Intelligence dashboards        |
+| Observability           | Langfuse          | Execution tracing                       |
 
 ---
 
@@ -328,18 +340,20 @@ Metacognitive-Data-Analyst/
 └── README.md
 ```
 
+*Adjust filenames to match the actual repository structure.*
+
 ---
 
-## 🚀 Installation & Deployment
+## 🚀 Installation & Configuration
 
 ### Prerequisites
 
 - Python 3.10+
 - Ollama runtime
-- Metabase instance with compatible MCP server
+- Metabase instance with a compatible MCP server
 - Accessible SQL database
 - Google Gemini API credentials
-- Langfuse credentials (if enabling tracing)
+- Langfuse credentials (for tracing)
 
 ### 1. Clone Repository
 
@@ -357,7 +371,7 @@ pip install langchain-community langchain-mcp-adapters
 pip install python-dotenv pydantic langfuse
 ```
 
-### 3. Configure Environment
+### 3. Configure Environment Variables
 
 Create a `.env` file in the project root.
 
@@ -365,12 +379,15 @@ Create a `.env` file in the project root.
 DB_URI=your_database_connection_string
 GOOGLE_API_KEY=your_google_api_key
 
+METABASE_URL=your_metabase_mcp_url
+METABASE_API_KEY=your_metabase_api_key
+
 LANGFUSE_SECRET_KEY=your_secret_key
 LANGFUSE_PUBLIC_KEY=your_public_key
 LANGFUSE_HOST=your_langfuse_host
 ```
 
-Configure additional Metabase MCP server credentials and connection settings according to your MCP server implementation.
+Configure additional Metabase MCP server credentials according to your MCP server implementation.
 
 ### 4. Initialize Local Inference
 
@@ -398,15 +415,15 @@ Metacognitive Data Analyst Ready! (Type 'exit' to stop)
 
 The current implementation incorporates an initial query-level restriction for analytical SQL execution. Production deployment requires additional enforcement boundaries.
 
-| Area | Current Implementation | Production Hardening |
-|---|---|---|
-| SQL Execution | SELECT-prefix and keyword checks | Read-only DB credentials and SQL AST validation |
-| Database Access | SQLDatabase connection | Least-privilege database roles |
-| Experience Persistence | JSON file | Transactional persistent storage |
-| Error Recovery | LLM-based corrective heuristics | Bounded retries and failure classification |
-| Tool Integration | MCP tool discovery | Authentication, authorization and tool allowlisting |
-| Observability | Langfuse callback | Centralized logs, metrics and distributed tracing |
-| State Management | LangGraph state | Persistent checkpointing and session isolation |
+| Area                   | Current Implementation           | Production Hardening                                |
+| ---------------------- | -------------------------------- | --------------------------------------------------- |
+| SQL Execution          | SELECT-prefix and keyword checks | Read-only DB credentials and SQL AST validation     |
+| Database Access        | SQLDatabase connection           | Least-privilege database roles                      |
+| Experience Persistence | JSON file                        | Transactional persistent storage                    |
+| Error Recovery         | LLM-based corrective heuristics  | Bounded retries and failure classification          |
+| Tool Integration       | MCP tool discovery               | Authentication, authorization and tool allowlisting |
+| Observability          | Langfuse callback                | Centralized logs, metrics and distributed tracing   |
+| State Management       | LangGraph state                  | Persistent checkpointing and session isolation      |
 
 ⚠️ The current SQL keyword filter is not a complete SQL security boundary. Read-only database permissions and independent query validation are necessary before exposing the application to untrusted users.
 
@@ -453,9 +470,4 @@ AI Engineering | Agentic AI | LLM Systems | Multi-Agent Architectures
 
 ---
 
-<p align="center">
-  <b>From Tool-Augmented Reasoning to Experience-Augmented Intelligence.</b>
-  <br/>
-  <sub>Engineering agentic systems that retain corrective experiences across analytical interactions.</sub>
-</p>
-
+\<p align="center">   \<b>From Tool-Augmented Reasoning to Experience-Augmented Intelligence.\</b>   \<br/>   \<sub>Engineering agentic systems that retain corrective experiences across analytical interactions.\</sub> \</p>
